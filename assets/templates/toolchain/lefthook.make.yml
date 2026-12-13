@@ -1,0 +1,25 @@
+# 非 Node 项目的提交前检查，写出时命名为 lefthook.yml。
+# 门禁一律经 spec-check 的 --run 来跑（它会去 Makefile 里找 format-check、lint、typecheck、test 这几个目标），
+# 不在这里直接写 make 命令。本地钩子能被 LEFTHOOK=0 或 --no-verify 跳过，真正的硬底线是 CI；不要跳。
+# sdd-note: 提交时跑哪几项门禁，由 `spec-check --measure` 实测、owner 确认后定；占位输出阶段先把四项都带上。pre-commit 部分要和 standard/lefthook.yml 保持一致，只有 commit-msg 不同：这里用正则检查，不依赖 Node。
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: sdd
+      run: python3 .sdd/spec-check.py --staged
+    - name: format
+      run: python3 .sdd/spec-check.py --run format:check
+    - name: lint
+      run: python3 .sdd/spec-check.py --run lint
+    - name: typecheck
+      run: python3 .sdd/spec-check.py --run typecheck
+    - name: test
+      run: python3 .sdd/spec-check.py --run test
+
+commit-msg:
+  jobs:
+    - name: conventional
+      run: >
+        grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .{1,50}$' {1}
+        || (echo 'commit message must be Conventional Commits: type(scope): subject, subject <= 50 chars' >&2; exit 1)

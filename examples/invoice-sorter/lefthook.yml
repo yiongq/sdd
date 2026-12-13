@@ -1,0 +1,21 @@
+# 提交前的检查。门禁一律经 spec-check 的 --run 来跑（它顺便记耗时），不在这里直接写项目命令。
+# 本地钩子能被 LEFTHOOK=0 或 --no-verify 跳过，真正的硬底线是 CI；不要跳。
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: sdd
+      run: python3 .sdd/spec-check.py --staged
+    - name: format
+      run: python3 .sdd/spec-check.py --run format:check
+    - name: lint
+      run: python3 .sdd/spec-check.py --run lint
+    - name: typecheck
+      run: python3 .sdd/spec-check.py --run typecheck
+    - name: test
+      run: python3 .sdd/spec-check.py --run test
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: npx --no -- commitlint --edit {1}

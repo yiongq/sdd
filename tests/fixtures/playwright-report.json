@@ -1,0 +1,184 @@
+{
+ "config": {
+  "version": "1.63.0",
+  "rootDir": "/work/e2e"
+ },
+ "suites": [
+  {
+   "title": "sample.spec.mjs",
+   "file": "sample.spec.mjs",
+   "column": 0,
+   "line": 0,
+   "specs": [],
+   "suites": [
+    {
+     "title": "05 验收 3",
+     "file": "sample.spec.mjs",
+     "line": 2,
+     "column": 6,
+     "specs": [
+      {
+       "title": "05 验收 3: passes",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 30000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 2,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-16T02:03:36.527Z",
+           "annotations": [],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "cb5cc50af8949d2cc51f-13341e10da5c54f7e8a3",
+       "file": "sample.spec.mjs",
+       "line": 3,
+       "column": 3
+      },
+      {
+       "title": "05 验收 4 (ui): fails",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 30000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 1,
+           "error": {
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m2\u001b[39m",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n    at /work/e2e/sample.spec.mjs:4:59",
+            "location": {
+             "file": "/work/e2e/sample.spec.mjs",
+             "column": 59,
+             "line": 4
+            },
+            "snippet": "  2 | test.describe('05 验收 3', () => {\n  3 |   test('05 验收 3: passes', async () => { expect(1 + 1).toBe(2); });\n> 4 |   test('05 验收 4 (ui): fails', async () => { expect(1 + 1).toBe(3); });\n    |                                                           ^\n  5 |   test.skip('05 验收 5: skipped', async () => { expect(1).toBe(1); });\n  6 | });\n  7 |"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/work/e2e/sample.spec.mjs",
+              "column": 59,
+              "line": 4
+             },
+             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  2 | test.describe('05 验收 3', () => {\n  3 |   test('05 验收 3: passes', async () => { expect(1 + 1).toBe(2); });\n> 4 |   test('05 验收 4 (ui): fails', async () => { expect(1 + 1).toBe(3); });\n    |                                                           ^\n  5 |   test.skip('05 验收 5: skipped', async () => { expect(1).toBe(1); });\n  6 | });\n  7 |\n    at /work/e2e/sample.spec.mjs:4:59"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-16T02:03:36.541Z",
+           "annotations": [],
+           "attachments": [
+            {
+             "name": "error-context",
+             "contentType": "text/markdown",
+             "path": "/work/test-results/sample-05-验收-3-05-验收-4-ui-fails/error-context.md"
+            }
+           ],
+           "errorLocation": {
+            "file": "/work/e2e/sample.spec.mjs",
+            "column": 59,
+            "line": 4
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "cb5cc50af8949d2cc51f-25b0fa399bb5252b6deb",
+       "file": "sample.spec.mjs",
+       "line": 4,
+       "column": 3
+      },
+      {
+       "title": "05 验收 5: skipped",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 30000,
+         "annotations": [
+          {
+           "type": "skip",
+           "location": {
+            "file": "/work/e2e/sample.spec.mjs",
+            "line": 5,
+            "column": 8
+           }
+          }
+         ],
+         "expectedStatus": "skipped",
+         "projectId": "",
+         "projectName": "",
+         "results": [
+          {
+           "workerIndex": -1,
+           "parallelIndex": -1,
+           "status": "skipped",
+           "duration": 0,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-16T02:03:36.550Z",
+           "annotations": [
+            {
+             "type": "skip",
+             "location": {
+              "file": "/work/e2e/sample.spec.mjs",
+              "line": 5,
+              "column": 8
+             }
+            }
+           ],
+           "attachments": []
+          }
+         ],
+         "status": "skipped"
+        }
+       ],
+       "id": "cb5cc50af8949d2cc51f-e991a1c85f018480e391",
+       "file": "sample.spec.mjs",
+       "line": 5,
+       "column": 8
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "stats": {
+  "startTime": "2026-10-16T02:03:36.239Z",
+  "duration": 318.485,
+  "expected": 1,
+  "skipped": 1,
+  "unexpected": 1,
+  "flaky": 0
+ }
+}

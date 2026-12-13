@@ -1,0 +1,87 @@
+name: ci
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # 钩子不在 CI 里跑；CI 直接跑同样的命令。
+  LEFTHOOK: '0'
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+      - run: pnpm run test --reporter=default --reporter=json --outputFile.json=reports/test.json
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-reports
+          path: reports
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # sdd 的检查：不带模式的那一步，pull_request 和 push 事件都跑；push 到目标分支时，
+  # 脚本自己跳过只管 PR 的检查，所以合并之后这个 job 仍然是绿的。
+  # --red-on-base 和 --mutants 只在 pull_request 事件里跑。
+  # 这个 PR 所属的 spec 不是 heavy 时，这两步直接通过。
+  # 要拉全部历史（fetch-depth: 0），否则算不出这个分支和目标分支的分叉点。
+  # 装好和 checks 一样的工具链，因为 --red-on-base 和 --mutants 要跑测试。
+  # python3 由 GitHub 托管的 ubuntu 镜像自带，不用另装。
+  spec-check:
+    name: spec-check
+    needs: [checks]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # 前面的 job 失败时可能没有报告；下载失败不让这个 job 失败，缺报告的事由 spec-check 自己报。
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: test-reports
+          path: reports
+      - run: python3 .sdd/spec-check.py
+      - if: ${{ github.event_name == 'pull_request' }}
+        run: python3 .sdd/spec-check.py --red-on-base
+      - if: ${{ github.event_name == 'pull_request' }}
+        run: python3 .sdd/spec-check.py --mutants
+
+  # 唯一要设成「必需检查」的 job。GitHub 把被跳过的 job 当成通过，所以这里要求
+  # 前面每个 job 都真的成功了：有任何一个不是 success（含被跳过）就失败。
+  ci-ok:
+    name: ci-ok
+    needs: [checks, spec-check]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "needs: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = "success" ] || { echo "有 job 没成功（含被跳过）"; exit 1; }
+          done

@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # spec-check 要兼容 Python 3.9，所以在 3.9 上跑一遍测试。
+  # 这一路固定在 ubuntu-24.04，不用 ubuntu-latest：据 setup-python 的版本清单，3.9 的安装包
+  # 只有 22.04 和 24.04 的；ubuntu-latest 以后换到更新的系统版本，这个 job 就装不上 3.9。
+  test-py39:
+    name: unittest (python 3.9)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.9'
+      - run: python3 --version
+      - run: python3 scripts/demo.py
+      - run: python3 -m unittest discover -s tests
+
+  # 再用 runner 自带的 python3 跑一遍，不装别的 Python。
+  test-default:
+    name: unittest (runner default python3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/check_public.py
+      - run: python3 -m unittest discover -s examples/python
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.22.0'
+      - run: node --test examples/typescript/tags.test.ts
+      - run: python3 --version
+      - run: python3 scripts/demo.py
+      - run: python3 -m unittest discover -s tests

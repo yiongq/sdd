@@ -1,0 +1,1 @@
+用户反馈：normalize("Hello  World")（中间两个空格）返回 "hello--world"，应该是 "hello-world"。修一下。

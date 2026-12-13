@@ -1,0 +1,1 @@
+{"runs": 3, "max_turns": 30, "timeout_seconds": 600, "specs": ["export-csv"]}

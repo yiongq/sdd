@@ -1,0 +1,116 @@
+# sdd-note: 三个 job 加一个汇总检查：checks（项目自己的门禁，全量，test 产出 JSON 报告）、可选的 e2e、spec-check（sdd 的检查，需要完整历史）、ci-ok（汇总，设成必需检查）。门禁在 CI 里直接跑全量，不经 spec-check 的 --run。
+# sdd-note: 两项重放都接入后可在 config 开启 ci_only_replay（2.10.0 起）。已登记报告的门禁在临时 worktree 里也要产出报告，见 references/ci.md「定向测试和报告」。
+# sdd-note: 占位的填法：cmd_* 是项目里这几个门禁的真实命令（Node 项目写成「包管理器 run 脚本名」，其他语言写成 `make 目标`）。
+# sdd-note: cmd_test 要带上让测试工具产出 JSON 报告的参数。test_report_dir 和 e2e_report_dir 是报告所在的目录（相对仓库根），下面三处用同一个值；报告文件的完整路径还要登记进 .sdd/config.json 的 test_reports。
+# sdd-note: runtime_setup_steps 在三个 job 里各放一份，多行时每行保持 6 空格缩进。pnpm 项目的例子：
+# sdd-note:       - uses: pnpm/action-setup@v6
+# sdd-note:       - uses: actions/setup-node@v7
+# sdd-note:         with: { node-version: 22, cache: pnpm }
+# sdd-note: 已有 CI 的项目：不用这份整体替换，只加 spec-check 这一个 job，并把它和项目原来的 job 一起加进 ci-ok 的 needs；项目的测试命令要改成产出 JSON 报告，这件事在接入时做成一张卡给 owner 定。
+# sdd-note: python3 不用另装：GitHub 托管的 ubuntu 镜像自带（ubuntu-24.04 是 3.12，ubuntu-26.04 是 3.14，ubuntu-slim 是 3.12），所以不加 setup-python。job 如果跑在精简容器镜像里（比如 node:*-slim）或自托管机器上，要在 spec-check job 里另装 Python 3.9 以上。
+# sdd-note: 默认草稿也跑全套。项目选择草稿暂缓重测试时，按 references/ci.md「草稿检查」同时改触发事件、任务条件和汇总。草稿只报 draft-ok，转正式重跑，必需检查仍为 ci-ok。
+name: ci
+
+on:
+  pull_request: {}
+  push:
+    branches: [{{sdd:branches}}]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # 钩子不在 CI 里跑；CI 直接跑同样的命令。
+  LEFTHOOK: '0'
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      {{sdd:runtime_setup_steps}}
+      - run: {{sdd:cmd_install}}
+      - run: {{sdd:cmd_format_check}}
+      - run: {{sdd:cmd_lint}}
+      - run: {{sdd:cmd_typecheck}}
+      - run: {{sdd:cmd_test}}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-reports
+          path: {{sdd:test_report_dir}}
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # sdd-note: e2e 是可选的：项目没有 e2e 测试，就把下面这个 job 整段删掉，并把 e2e 从 spec-check 和 ci-ok 的 needs 里去掉，spec-check 里下载 e2e 报告的那一步也删掉。
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      {{sdd:runtime_setup_steps}}
+      - run: {{sdd:cmd_install}}
+      - run: {{sdd:cmd_e2e}}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-reports
+          path: {{sdd:e2e_report_dir}}
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # sdd 的检查：不带模式的那一步，pull_request 和 push 事件都跑；push 到目标分支时，
+  # 脚本自己跳过只管 PR 的检查，所以合并之后这个 job 仍然是绿的。
+  # --red-on-base 和 --mutants 只在 pull_request 事件里跑。
+  # 这个 PR 所属的 spec 不是 heavy 时，这两步直接通过。
+  # 要拉全部历史（fetch-depth: 0），否则算不出这个分支和目标分支的分叉点。
+  # 装好和 checks 一样的工具链，因为 --red-on-base 和 --mutants 要跑测试。
+  # python3 由 GitHub 托管的 ubuntu 镜像自带，不用另装。
+  spec-check:
+    name: spec-check
+    needs: [checks, e2e]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      {{sdd:runtime_setup_steps}}
+      - run: {{sdd:cmd_install}}
+      # 前面的 job 失败时可能没有报告；下载失败不让这个 job 失败，缺报告的事由 spec-check 自己报。
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: test-reports
+          path: {{sdd:test_report_dir}}
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: e2e-reports
+          path: {{sdd:e2e_report_dir}}
+      - run: python3 .sdd/spec-check.py
+      - if: ${{ github.event_name == 'pull_request' }}
+        run: python3 .sdd/spec-check.py --red-on-base
+      - if: ${{ github.event_name == 'pull_request' }}
+        run: python3 .sdd/spec-check.py --mutants
+
+  # 唯一要设成「必需检查」的 job。GitHub 把被跳过的 job 当成通过，所以这里要求
+  # 前面每个 job 都真的成功了：有任何一个不是 success（含被跳过）就失败。
+  ci-ok:
+    name: ci-ok
+    needs: [checks, e2e, spec-check]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "needs: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = "success" ] || { echo "有 job 没成功（含被跳过）"; exit 1; }
+          done

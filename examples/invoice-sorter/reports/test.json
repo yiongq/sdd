@@ -1,0 +1,201 @@
+{
+ "numTotalTestSuites": 6,
+ "numPassedTestSuites": 6,
+ "numFailedTestSuites": 0,
+ "numPendingTestSuites": 0,
+ "numTotalTests": 11,
+ "numPassedTests": 11,
+ "numFailedTests": 0,
+ "numPendingTests": 0,
+ "numTodoTests": 0,
+ "snapshot": {
+  "added": 0,
+  "failure": false,
+  "filesAdded": 0,
+  "filesRemoved": 0,
+  "filesRemovedList": [],
+  "filesUnmatched": 0,
+  "filesUpdated": 0,
+  "matched": 0,
+  "total": 0,
+  "unchecked": 0,
+  "uncheckedKeysByFile": [],
+  "unmatched": 0,
+  "updated": 0,
+  "didUpdate": false
+ },
+ "startTime": 1792116197644,
+ "success": true,
+ "testResults": [
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "scan"
+     ],
+     "fullName": "scan 00 验收 3: 再扫一遍仍是 3 行",
+     "status": "passed",
+     "title": "00 验收 3: 再扫一遍仍是 3 行",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "scan"
+     ],
+     "fullName": "scan 00 验收 4: 损坏的 PDF 标 failed，其余照常识别，退出码不是 0",
+     "status": "passed",
+     "title": "00 验收 4: 损坏的 PDF 标 failed，其余照常识别，退出码不是 0",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "scan"
+     ],
+     "fullName": "scan 00 验收 5: 扫描前后目录里每个 PDF 的哈希不变",
+     "status": "passed",
+     "title": "00 验收 5: 扫描前后目录里每个 PDF 的哈希不变",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "scan"
+     ],
+     "fullName": "scan 00 验收 6: 没有 API key 时报一句看得懂的话",
+     "status": "passed",
+     "title": "00 验收 6: 没有 API key 时报一句看得懂的话",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "scan"
+     ],
+     "fullName": "scan 01 验收 1: 新记录带 month 和 dedupKey，00 的字段不变",
+     "status": "passed",
+     "title": "01 验收 1: 新记录带 month 和 dedupKey，00 的字段不变",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    }
+   ],
+   "startTime": 1792116197644,
+   "endTime": 1792116197764.5,
+   "status": "passed",
+   "message": "",
+   "name": "tests/scan.test.ts"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "summarize"
+     ],
+     "fullName": "summarize 01 验收 2: 每个月一个 Excel，只含该月的发票",
+     "status": "passed",
+     "title": "01 验收 2: 每个月一个 Excel，只含该月的发票",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "summarize"
+     ],
+     "fullName": "summarize 01 验收 3: 同一张发票放两次，Excel 里只有一行",
+     "status": "passed",
+     "title": "01 验收 3: 同一张发票放两次，Excel 里只有一行",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "summarize"
+     ],
+     "fullName": "summarize 01 验收 4: 失败的记录不进 Excel，并说明跳过了几条",
+     "status": "passed",
+     "title": "01 验收 4: 失败的记录不进 Excel，并说明跳过了几条",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    }
+   ],
+   "startTime": 1792116197644,
+   "endTime": 1792116197764.5,
+   "status": "passed",
+   "message": "",
+   "name": "tests/summarize.test.ts"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "archive"
+     ],
+     "fullName": "archive 01 验收 5: 按月复制，原件前后哈希一致",
+     "status": "passed",
+     "title": "01 验收 5: 按月复制，原件前后哈希一致",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "archive"
+     ],
+     "fullName": "archive 01 验收 6: 重复的那份原件不进归档",
+     "status": "passed",
+     "title": "01 验收 6: 重复的那份原件不进归档",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "archive"
+     ],
+     "fullName": "archive 01 验收 7: 目标位置已有同名文件时不覆盖，加序号",
+     "status": "passed",
+     "title": "01 验收 7: 目标位置已有同名文件时不覆盖，加序号",
+     "duration": 1.5,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    }
+   ],
+   "startTime": 1792116197644,
+   "endTime": 1792116197764.5,
+   "status": "passed",
+   "message": "",
+   "name": "tests/archive.test.ts"
+  }
+ ]
+}

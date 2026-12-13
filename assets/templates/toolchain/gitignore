@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+# lockfile（pnpm-lock.yaml / package-lock.json / yarn.lock）必须提交，不要加进这里

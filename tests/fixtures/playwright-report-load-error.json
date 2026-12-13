@@ -1,0 +1,21 @@
+{
+ "config": {
+  "version": "1.63.0",
+  "rootDir": "/work/e2e"
+ },
+ "suites": [],
+ "errors": [
+  {
+   "message": "Error: Cannot find module '/work/e2e/does-not-exist.mjs' imported from /work/e2e/broken.spec.mjs",
+   "stack": "Error: Cannot find module '/work/e2e/does-not-exist.mjs' imported from /work/e2e/broken.spec.mjs"
+  }
+ ],
+ "stats": {
+  "startTime": "2026-10-16T02:03:31.346Z",
+  "duration": 85.78999999999999,
+  "expected": 0,
+  "skipped": 0,
+  "unexpected": 0,
+  "flaky": 0
+ }
+}

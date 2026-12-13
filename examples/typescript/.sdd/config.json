@@ -1,0 +1,5 @@
+{
+  "gates": {
+    "test": "node --test tags.test.ts"
+  }
+}

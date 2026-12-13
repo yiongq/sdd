@@ -1,0 +1,29 @@
+# 私有笔记仓库的 .gitignore。出处：sdd 的 references/modules/notes.md「哪些东西不进笔记仓库」。
+# init 在 git init 之后、第一次提交之前装成笔记仓库的 .gitignore；adopt 先拟好，给 owner 看过再装。
+# 原则：能重新下载或重新生成的不进；受限原件放在 local-only/ 下，永不提交。
+
+# 下载来的工具放 .tools/，缓存放 .cache/（带点）。
+# 不忽略普通的 tools/：私有扫描脚本常放在那里，必须进 git。
+**/.tools/
+**/.cache/
+**/node_modules/
+# Python 虚拟环境：很多小文件，单个文件查不出来，整个目录不进
+**/venv/
+**/.venv/
+
+# 常见的安装包和压缩包
+*.zip
+*.tgz
+*.tar.gz
+*.tar.xz
+*.dmg
+*.pkg
+*.AppImage
+
+# 受限资料：只许在本机读，不进 git，也不推任何远端
+local-only/
+
+.DS_Store
+
+# 已有的笔记目录：下载物和受限原件不在上面的约定位置时，不挪位置，
+# 把它们的目录逐条写在下面（一行一个目录）。

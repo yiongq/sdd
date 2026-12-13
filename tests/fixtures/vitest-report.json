@@ -1,0 +1,100 @@
+{
+ "numTotalTestSuites": 3,
+ "numPassedTestSuites": 0,
+ "numFailedTestSuites": 3,
+ "numPendingTestSuites": 0,
+ "numTotalTests": 4,
+ "numPassedTests": 1,
+ "numFailedTests": 1,
+ "numPendingTests": 1,
+ "numTodoTests": 1,
+ "snapshot": {
+  "added": 0,
+  "failure": false,
+  "filesAdded": 0,
+  "filesRemoved": 0,
+  "filesRemovedList": [],
+  "filesUnmatched": 0,
+  "filesUpdated": 0,
+  "matched": 0,
+  "total": 0,
+  "unchecked": 0,
+  "uncheckedKeysByFile": [],
+  "unmatched": 0,
+  "updated": 0,
+  "didUpdate": false
+ },
+ "startTime": 1792116197644,
+ "success": false,
+ "testResults": [
+  {
+   "assertionResults": [],
+   "startTime": 1792116197644,
+   "endTime": 1792116197644,
+   "status": "failed",
+   "message": "Cannot find module './does-not-exist' imported from /work/src/broken.test.ts",
+   "name": "/work/src/broken.test.ts"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "04 验收 7、8"
+     ],
+     "fullName": "04 验收 7、8 04 验收 7: passes",
+     "status": "passed",
+     "title": "04 验收 7: passes",
+     "duration": 0.5272920000000028,
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "04 验收 7、8"
+     ],
+     "fullName": "04 验收 7、8 04 验收 8 (routes): fails",
+     "status": "failed",
+     "title": "04 验收 8 (routes): fails",
+     "duration": 1.9879159999999985,
+     "failureMessages": [
+      "AssertionError: expected 2 to be 3 // Object.is equality"
+     ],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "04 验收 7、8"
+     ],
+     "fullName": "04 验收 7、8 04 验收 9: skipped",
+     "status": "skipped",
+     "title": "04 验收 9: skipped",
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    },
+    {
+     "ancestorTitles": [
+      "04 验收 7、8"
+     ],
+     "fullName": "04 验收 7、8 04 验收 10: todo",
+     "status": "todo",
+     "title": "04 验收 10: todo",
+     "failureMessages": [],
+     "meta": {},
+     "tags": [],
+     "benchmarks": []
+    }
+   ],
+   "startTime": 1792116197718,
+   "endTime": 1792116197720.988,
+   "status": "failed",
+   "message": "",
+   "name": "/work/src/sample.test.ts"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# 评测：gen.py 生成的用例和 claude plugin eval 的结果
+evals/ab/
+evals/results/
+__pycache__/
+.env
+.env.*
+.DS_Store
+private-terms.txt
+sdd-private.json

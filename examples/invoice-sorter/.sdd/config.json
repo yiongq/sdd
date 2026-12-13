@@ -1,0 +1,38 @@
+{
+  "public_paths": true,
+  "gates": {
+    "install": "pnpm install --frozen-lockfile",
+    "format:check": "pnpm run format:check",
+    "lint": "pnpm run lint",
+    "typecheck": "pnpm run typecheck",
+    "test": "pnpm run test"
+  },
+  "commit_gates": [
+    "format:check",
+    "lint",
+    "typecheck",
+    "test"
+  ],
+  "commit_time_limit_s": 30,
+  "measured": {
+    "date": "2026-10-20",
+    "seconds": {
+      "format:check": 0.4,
+      "lint": 0.2,
+      "typecheck": 2.1,
+      "test": 1.6
+    },
+    "agent_env_pass": {
+      "format:check": true,
+      "lint": true,
+      "typecheck": true,
+      "test": true
+    }
+  },
+  "test_reports": {
+    "test": "reports/test.json"
+  },
+  "architecture_paths": [
+    "src/**"
+  ]
+}

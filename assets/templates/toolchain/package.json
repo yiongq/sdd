@@ -1,0 +1,20 @@
+{
+  "name": "{{sdd:project}}",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "{{sdd:package_manager_with_version}}",
+  "engines": { "node": ">={{sdd:node_min}}" },
+  "scripts": {
+    "format:check": "echo \"TODO: {{sdd:format_tool}}\"",
+    "lint": "echo \"TODO: {{sdd:lint_tool}}\"",
+    "typecheck": "echo \"TODO: {{sdd:typecheck_tool}}\"",
+    "test": "echo \"TODO: {{sdd:test_tool}}\"",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.0.0",
+    "@commitlint/config-conventional": "^19.0.0",
+    "lefthook": "^1.10.0"
+  }
+}

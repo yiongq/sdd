@@ -1,0 +1,30 @@
+  # sdd-note: 这是 jobs 下的可选片段，适合重放慢的项目。合入前按 references/ci.md「并行重放」接线。
+  # sdd-note: 两项重放都接入后可在 config 开启 ci_only_replay（2.10.0 起）。已登记报告的门禁在临时 worktree 里也要产出报告，见 references/ci.md「定向测试和报告」。
+  # sdd-note: 默认三个独立 runner。只改 slot 列表就能调组数，分组参数由矩阵实际下标和总数得出。
+  red-on-base:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      {{sdd:runtime_setup_steps}}
+      - run: {{sdd:cmd_install}}
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 .sdd/spec-check.py --red-on-base --base "$BASE"
+
+  mutants:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      {{sdd:runtime_setup_steps}}
+      - run: {{sdd:cmd_install}}
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          INDEX: ${{ strategy.job-index }}
+          TOTAL: ${{ strategy.job-total }}
+        run: python3 .sdd/spec-check.py --mutants --shard "$((INDEX + 1))/$TOTAL" --base "$BASE"
